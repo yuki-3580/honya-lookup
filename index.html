@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>あなたの街の本屋は？｜市区郡別・書店数の10年</title>
 <meta name="description" content="2017→2025年度、全国1,348市区郡の書店数をJPO公開データから検索できます。">
+<meta name="theme-color" content="#FAFAF7">
+<meta property="og:type" content="website">
+<meta property="og:title" content="あなたの街の本屋は？｜市区郡別・書店数の10年">
+<meta property="og:description" content="2017→2025年度、全国1,348市区郡の書店数をJPO公開データから検索できます。">
+<meta property="og:url" content="https://yuki-3580.github.io/honya-lookup/">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&display=swap" rel="stylesheet">
 <style>
@@ -17,10 +23,11 @@ body{background:var(--paper); color:var(--ink);
   font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;
   line-height:1.7; -webkit-font-smoothing:antialiased}
 .wrap{max-width:560px; margin:0 auto; padding:28px 20px 64px}
-.display{font-family:"Shippori Mincho",serif; font-weight:800}
-header h1{font-size:26px; letter-spacing:.02em}
-header p{color:var(--sub); font-size:13px; margin-top:6px}
-.search{margin-top:22px; position:relative}
+.display{font-family:"Shippori Mincho",serif; font-weight:800; font-variant-numeric:tabular-nums}
+header{padding-bottom:16px; border-bottom:1px solid var(--line)}
+header h1{font-size:26px; letter-spacing:.02em; line-height:1.35}
+header p{color:var(--sub); font-size:13px; margin-top:6px; letter-spacing:.01em}
+.search{margin-top:20px; position:relative}
 .search input{width:100%; font-size:16px; padding:14px 16px; border:1.5px solid var(--ink);
   border-radius:0; background:#fff; color:var(--ink); font-family:inherit}
 .search input:focus{outline:3px solid var(--shu); outline-offset:2px}
@@ -32,22 +39,31 @@ header p{color:var(--sub); font-size:13px; margin-top:6px}
   cursor:pointer; font-family:inherit; color:var(--ink); text-align:left}
 .hits li:first-child button{border-top:0}
 .hits li button:hover,.hits li button:focus-visible{background:#F1EFE7; outline:none}
-.hits .pref{color:var(--sub); font-size:12px; flex:none}
+.hits li button>span:first-child{font-family:"Shippori Mincho",serif; font-weight:600; font-size:16px}
+.hits .pref{color:var(--sub); font-size:12px; flex:none; align-self:center; font-family:inherit}
 .card{margin-top:30px; border-top:1.5px solid var(--ink); padding-top:18px}
+.cardhead{display:flex; align-items:flex-start; justify-content:space-between; gap:14px}
 .crumb{font-size:12px; letter-spacing:.14em; color:var(--sub)}
-.city{font-size:34px; margin-top:2px}
-.numsline{display:flex; align-items:flex-end; gap:14px; margin-top:14px; flex-wrap:wrap}
+.city{font-size:34px; margin-top:2px; line-height:1.2}
+.city.sm{font-size:28px}
+.numsline{display:flex; align-items:flex-end; gap:16px; margin-top:18px}
 .bignum{font-size:40px; line-height:1}
+.bignum .unit{font-size:15px; font-weight:600; color:var(--sub); margin-left:3px}
 .bignum small{font-size:13px; font-family:inherit; font-weight:400; color:var(--sub); display:block; margin-bottom:4px; letter-spacing:.08em}
 .arrow{font-size:20px; color:var(--sub); padding-bottom:6px}
-.seal{flex:none; margin-left:auto; width:64px; height:64px; border:2.5px solid var(--shu); color:var(--shu);
+.seal{flex:none; margin-top:6px; position:relative; width:72px; height:72px;
+  border:2.5px solid var(--shu); color:var(--shu);
   display:flex; flex-direction:column; align-items:center; justify-content:center;
-  font-family:"Shippori Mincho",serif; font-weight:800; transform:rotate(-3deg)}
+  font-family:"Shippori Mincho",serif; font-weight:800; font-variant-numeric:tabular-nums;
+  transform:rotate(-3deg)}
+.seal::after{content:""; position:absolute; inset:3.5px; border:1px solid currentColor}
 .seal.up{border-color:var(--midori); color:var(--midori)}
-.seal .n{font-size:20px; line-height:1.1}
-.seal .l{font-size:10px; letter-spacing:.2em}
-figure{margin:22px 0 0}
-figcaption{font-size:12px; color:var(--sub); margin-bottom:8px}
+.seal.flat{border-color:var(--ink); color:var(--ink)}
+.seal .n{font-size:22px; line-height:1.1; letter-spacing:-.02em}
+.seal.wide .n{font-size:16px}
+.seal .l{font-size:10px; letter-spacing:.2em; margin-top:2px}
+figure{margin:26px 0 0}
+figcaption{font-size:12px; color:var(--sub); margin-top:10px; letter-spacing:.02em}
 .note{margin-top:14px; font-size:13px; color:var(--sub)}
 .note b{color:var(--ink)}
 .badge{display:inline-block; font-size:11px; border:1px solid var(--sub); color:var(--sub);
@@ -71,7 +87,7 @@ footer a{color:var(--sub)}
 </header>
 
 <div class="search">
-  <input id="q" type="search" placeholder="市区郡名で検索（例：世田谷、福島市、狛江）"
+  <input id="q" type="search" placeholder="市区郡名で検索（例：世田谷、狛江）"
     aria-label="市区郡名で検索" autocomplete="off">
   <ul class="hits" id="hits" role="listbox"></ul>
 </div>
@@ -107,17 +123,28 @@ hits.addEventListener('click', e => {
 });
 
 function spineBars(v){
-  const W=520, H=190, pad=6, bw=W/9;
+  // 座標系は実寸に近づけてある（W=360 ≒ スマホの本文幅）。SVG内のfont-sizeが
+  // そのまま画面上の見た目の大きさに対応するので、モバイルで数字が潰れない。
+  const allZero = v.every(n=>n===0);
+  const W=360, TOP=26, H=allZero?34:148, BASE=TOP+H, GAP=5, bw=W/9;
   const max = Math.max(...v, 1);
-  let s = `<svg viewBox="0 0 ${W} ${H+26}" width="100%" role="img" aria-label="年度別の書店数の推移">`;
+  const dg = String(max).length;                    // 全国合計(5桁)でも隣と衝突しない寸法に
+  const vfs = dg>=5 ? 10 : dg>=4 ? 11.5 : 13.5;     // 中間年
+  const efs = dg>=5 ? 11.5 : dg>=4 ? 13 : 16;       // 端点（2017/2025）は大きく
+  let s = `<svg viewBox="0 0 ${W} ${BASE+26}" width="100%" role="img" aria-label="年度別の書店数の推移">`;
   s += `<defs><pattern id="sp" width="6" height="5" patternUnits="userSpaceOnUse">
         <rect width="6" height="5" fill="#23211C"/><rect y="3.6" width="6" height="1.4" fill="#FAFAF7"/></pattern></defs>`;
+  s += `<line x1="0" y1="${BASE+0.5}" x2="${W}" y2="${BASE+0.5}" stroke="#23211C" stroke-width="1"/>`;
   v.forEach((n,i)=>{
-    const h = n===0 ? 0 : Math.max(6, n/max*H);
-    const x = i*bw+pad, y = H-h;
-    s += `<rect class="bar" x="${x}" y="${y}" width="${bw-pad*2}" height="${h}" fill="url(#sp)"/>`;
-    s += `<text x="${i*bw+bw/2}" y="${y-6}" text-anchor="middle" font-size="13" fill="#23211C">${n}</text>`;
-    s += `<text x="${i*bw+bw/2}" y="${H+18}" text-anchor="middle" font-size="11" fill="#8A867D">${String(YEARS[i]).slice(2)}</text>`;
+    const end = i===0 || i===8;
+    const hh = n===0 ? 0 : Math.max(5, n/max*H);
+    const x = i*bw+GAP, w = bw-GAP*2, y = BASE-hh, cx = i*bw+bw/2;
+    if(hh) s += `<rect class="bar" x="${x}" y="${y}" width="${w}" height="${hh}" fill="url(#sp)"/>`;
+    else   s += `<line x1="${x}" y1="${BASE-4}" x2="${x+w}" y2="${BASE-4}" stroke="#8A867D" stroke-width="1.5"/>`;
+    s += `<text x="${cx}" y="${y-7}" text-anchor="middle" font-family="Shippori Mincho,serif"`
+       + ` font-weight="${end?800:600}" font-size="${end?efs:vfs}" fill="${end?'#23211C':'#8A867D'}">${n}</text>`;
+    s += `<text x="${cx}" y="${BASE+17}" text-anchor="middle" font-size="${end?11.5:10.5}"`
+       + ` fill="${end?'#23211C':'#8A867D'}">${end?YEARS[i]:String(YEARS[i]).slice(2)}</text>`;
   });
   return s+'</svg>';
 }
@@ -125,7 +152,7 @@ function spineBars(v){
 function show(i){
   const d = DATA[i], a = d.v[0], b = d.v[8], diff = b-a;
   const up = diff>0;
-  const sealTxt = diff===0 ? '±0' : (up?`+${diff}`:`${diff}`);
+  const sealTxt = diff===0 ? '±0' : (up?`+${diff}`:`−${-diff}`);   // −はU+2212
   let sentence;
   if(a===0 && b===0) sentence = `この期間、統計上の書店はありませんでした。`;
   else if(b===0) sentence = `2025年度、統計上の書店は<b>ゼロ</b>になりました。`;
@@ -133,13 +160,17 @@ function show(i){
   else if(up) sentence = `8年間で書店が<b>${diff}軒増えました</b>。`;
   else sentence = `8年間で書店が<b>${-diff}軒減りました</b>（${Math.round((1-b/a)*100)}%減）。`;
   card.innerHTML = `
-    <div class="crumb">${d.p}</div>
-    <h2 class="display city">${d.c}</h2>
+    <div class="cardhead">
+      <div>
+        <div class="crumb">${d.p}</div>
+        <h2 class="display city">${d.c}</h2>
+      </div>
+      <div class="seal ${diff===0?'flat':(up?'up':'')}" aria-hidden="true"><span class="n">${sealTxt}</span><span class="l">軒</span></div>
+    </div>
     <div class="numsline">
-      <div class="bignum display"><small>2017年度</small>${a}<span style="font-size:16px">軒</span></div>
+      <div class="bignum display"><small>2017年度</small>${a}<span class="unit">軒</span></div>
       <div class="arrow">→</div>
-      <div class="bignum display"><small>2025年度</small>${b}<span style="font-size:16px">軒</span></div>
-      <div class="seal ${up?'up':''}" aria-hidden="true"><span class="n">${sealTxt}</span><span class="l">軒</span></div>
+      <div class="bignum display"><small>2025年度</small>${b}<span class="unit">軒</span></div>
     </div>
     <figure>${spineBars(d.v)}<figcaption>年度別の書店数（棚に残った本のように）</figcaption></figure>
     <p class="note">${sentence}</p>
@@ -161,13 +192,17 @@ function init(){
   if(h){ const i = DATA.findIndex(d=>d.p+d.c===h); if(i>=0){ show(i); return } }
   const total = YEARS.map((y,yi)=>DATA.reduce((s,d)=>s+d.v[yi],0));
   card.innerHTML = `
-    <div class="crumb">全国</div>
-    <h2 class="display city">1,348市区郡の合計</h2>
+    <div class="cardhead">
+      <div>
+        <div class="crumb">全国</div>
+        <h2 class="display city sm">${DATA.length.toLocaleString()}市区郡の合計</h2>
+      </div>
+      <div class="seal wide" aria-hidden="true"><span class="n">−${(100-total[8]/total[0]*100).toFixed(1)}</span><span class="l">%</span></div>
+    </div>
     <div class="numsline">
-      <div class="bignum display"><small>2017年度</small>${total[0].toLocaleString()}<span style="font-size:16px">軒</span></div>
+      <div class="bignum display"><small>2017年度</small>${total[0].toLocaleString()}<span class="unit">軒</span></div>
       <div class="arrow">→</div>
-      <div class="bignum display"><small>2025年度</small>${total[8].toLocaleString()}<span style="font-size:16px">軒</span></div>
-      <div class="seal" aria-hidden="true"><span class="n">−26.8</span><span class="l">%</span></div>
+      <div class="bignum display"><small>2025年度</small>${total[8].toLocaleString()}<span class="unit">軒</span></div>
     </div>
     <figure>${spineBars(total)}<figcaption>年度別の書店数（棚に残った本のように）</figcaption></figure>
     <p class="note">上の検索窓から、あなたの街を探してみてください。</p>`;
