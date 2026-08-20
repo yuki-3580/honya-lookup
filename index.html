@@ -15,7 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#FAFAF7; --ink:#23211C; --sub:#8A867D; --line:#E4E1D8;
+  --paper:#FAFAF7; --ink:#23211C; --sub:#8A867D; --sub2:#6B6760; --line:#E4E1D8;
   --shu:#B7282E; --midori:#2F6B4F;
 }
 *{box-sizing:border-box; margin:0}
@@ -64,9 +64,19 @@ header p{color:var(--sub); font-size:13px; margin-top:6px; letter-spacing:.01em}
 .seal .l{font-size:10px; letter-spacing:.2em; margin-top:2px}
 figure{margin:26px 0 0}
 figure.sub{margin-top:20px}
-figcaption{font-size:12px; color:var(--sub); margin-top:10px; letter-spacing:.02em}
-.note{margin-top:14px; font-size:13px; color:var(--sub)}
+figcaption{font-size:12.5px; color:var(--sub2); margin-top:12px; letter-spacing:.02em}
+.lede{margin-top:20px; font-size:15.5px; line-height:1.65; color:var(--ink);
+  word-break:auto-phrase; text-wrap:pretty}
+.lede b{font-weight:700}
+.note{margin-top:16px; font-size:13.5px; color:var(--sub2)}
 .note b{color:var(--ink)}
+.more{margin-top:22px; border-top:1px solid var(--line)}
+.more summary{font-size:13px; color:var(--sub2); cursor:pointer; padding:11px 0; list-style:none}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"　＋"; color:var(--sub)}
+.more[open] summary::after{content:"　−"}
+.more summary:focus-visible{outline:3px solid var(--shu); outline-offset:2px}
+.more figure{margin-top:2px}
 .badge{display:inline-block; font-size:11px; border:1px solid var(--sub); color:var(--sub);
   padding:1px 8px; margin-top:10px; letter-spacing:.06em}
 .share{margin-top:22px}
@@ -126,7 +136,7 @@ hits.addEventListener('click', e => {
 // アイソタイプ版B：2017年度と2025年度を、1個＝1軒の記号で実数比較する。
 // 減った分は空枠（棚の抜けた場所）として2025年度側に残す。
 function isotypeGrid(v){
-  const W=360, COL=20, PX=13, PY=20, IW=9, IH=16, GAP=15, GRP=6;
+  const W=360, COL=20, PX=14, PY=21, IW=7.5, IH=16, GAP=16, GRP=8;
   const a=v[0], b=v[v.length-1];
   const LADDER=[1,2,5,10,25,50,100,250,500];
   const unit = LADDER.find(u => Math.ceil(Math.max(a,b)/u) <= 140) || 1000;
@@ -134,20 +144,18 @@ function isotypeGrid(v){
   const na=n(a), nb=n(b);
   const rows = c => Math.max(1, Math.ceil(c/COL));
   const hA = rows(na)*PY, hB = rows(Math.max(na,nb))*PY;   // 空枠の分まで場所を取る
-  const LH=15, H = LH+hA + GAP + LH+hB + 16;
+  const LH=18, H = LH+hA + GAP + LH+hB + 18;
   const glyph = (k,y0,fill) => {
     const c = k%COL;
     const x = c*PX + (c>=10?GRP:0), y = y0 + Math.floor(k/COL)*PY;   // 10個ごとに間を空けて数えやすく
     return fill
       ? `<rect x="${x}" y="${y}" width="${IW}" height="${IH}" fill="#23211C"/>`
-        + `<rect x="${x+1.5}" y="${y+3}" width="${IW-3}" height="1.2" fill="#FAFAF7"/>`
-        + `<rect x="${x+1.5}" y="${y+IH-4.5}" width="${IW-3}" height="1.2" fill="#FAFAF7"/>`
-      : `<rect x="${x+.5}" y="${y+.5}" width="${IW-1}" height="${IH-1}" fill="none" stroke="#E4E1D8" stroke-width="1"/>`;
+        + `<rect x="${x+1.2}" y="${y+3.5}" width="${IW-2.4}" height="1" fill="#FAFAF7"/>`
+      : `<rect x="${x+.5}" y="${y+.5}" width="${IW-1}" height="${IH-1}" fill="none" stroke="#D8D4C9" stroke-width="1"/>`;
   };
   let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="2017年度${a}軒と2025年度${b}軒の比較。記号1つが${unit}軒">`;
   const band = (label, num, y0, cnt, ghostTo) => {
-    let t = `<text x="0" y="${y0-4}" font-size="11" fill="#8A867D" letter-spacing=".08em">${label}</text>`
-          + `<text x="${W}" y="${y0-4}" text-anchor="end" font-family="Shippori Mincho,serif" font-weight="800" font-size="14" fill="#23211C">${num.toLocaleString()}<tspan font-size="10" fill="#8A867D">軒</tspan></text>`;
+    let t = `<text x="0" y="${y0-5}" font-size="12.5" fill="#23211C" letter-spacing=".06em">${label}</text>`;
     for(let k=cnt;k<ghostTo;k++) t += glyph(k,y0,false);
     for(let k=0;k<cnt;k++) t += glyph(k,y0,true);
     if(cnt===0) t += `<line x1="0" y1="${y0+IH-1}" x2="12" y2="${y0+IH-1}" stroke="#8A867D" stroke-width="1.5"/>`;
@@ -155,15 +163,16 @@ function isotypeGrid(v){
   };
   s += band('2017年度', a, LH, na, 0);
   s += band('2025年度', b, LH+hA+GAP+LH, nb, na);
-  s += `<rect x="0" y="${H-11}" width="6" height="9" fill="#23211C"/>`
-     + `<text x="10" y="${H-3}" font-size="10" fill="#8A867D">＝${unit}軒${nb<na?'　□＝この8年で減った分':''}</text>`;
+  s += `<rect x="0" y="${H-12}" width="7" height="11" fill="#23211C"/>`
+     + `<text x="12" y="${H-3}" font-size="11.5" fill="#6B6760">＝${unit}軒${nb<na?'　　□＝この8年で減った分':''}</text>`;
   return s+'</svg>';
 }
 
 // 全年ゼロの街では推移図が情報を持たないので省く
 function trendFigure(v){
   if(v.every(n=>n===0)) return '';
-  return `<figure class="sub">${spineBars(v)}<figcaption>9年間の推移</figcaption></figure>`;
+  return `<details class="more"><summary>9年間の推移を見る</summary>`
+       + `<figure>${spineBars(v)}</figure></details>`;
 }
 function spineBars(v){
   // 座標系は実寸に近づけてある（W=360 ≒ スマホの本文幅）。SVG内のfont-sizeが
@@ -215,9 +224,10 @@ function show(i){
       <div class="arrow">→</div>
       <div class="bignum display"><small>2025年度</small>${b}<span class="unit">軒</span></div>
     </div>
-    <figure>${isotypeGrid(d.v)}<figcaption>2017年度と2025年度の書店数</figcaption></figure>${trendFigure(d.v)}
-    <p class="note">${sentence}</p>
+    <p class="lede">${sentence}</p>
+    <figure>${isotypeGrid(d.v)}</figure>
     ${d.r ? `<span class="badge">行政区再編（${d.r}）あり：時系列の比較には注意</span>` : ''}
+    ${trendFigure(d.v)}
     <div class="share"><button id="sh">この街の結果を共有する</button></div>`;
   const sh = document.getElementById('sh');
   sh.addEventListener('click', async ()=>{
@@ -247,7 +257,9 @@ function init(){
       <div class="arrow">→</div>
       <div class="bignum display"><small>2025年度</small>${total[8].toLocaleString()}<span class="unit">軒</span></div>
     </div>
-    <figure>${isotypeGrid(total)}<figcaption>2017年度と2025年度の書店数</figcaption></figure>${trendFigure(total)}
+    <p class="lede">8年間で書店が<b>${(total[0]-total[8]).toLocaleString()}軒減りました</b>（${(100-total[8]/total[0]*100).toFixed(1)}%減）。</p>
+    <figure>${isotypeGrid(total)}</figure>
+    ${trendFigure(total)}
     <p class="note">上の検索窓から、あなたの街を探してみてください。</p>`;
 }
 window.addEventListener('hashchange', init);
