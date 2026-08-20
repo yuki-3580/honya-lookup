@@ -25,7 +25,7 @@ note記事「毎日どこかで、本屋が1軒なくなっている？『書店
 
 - **静的サイト**: ビルド不要の素のHTML/CSS/JSを維持。フレームワーク・バンドラを導入しない
 - **単一ファイル配布可能**: データはHTML埋め込み（fetch不要、file://でも動作）
-- **公開**: GitHub Pages（このリポジトリのmainブランチ、index.html直下）
+- **公開**: GitHub Pages（このリポジトリのmainブランチ、index.html直下）— https://yuki-3580.github.io/honya-lookup/
 - 検索3秒設計: 部分一致 → タップで表示。初期表示は全国合計
 - 市区郡ごとの個別URL（`#東京都世田谷区` 形式のハッシュ）と共有ボタン（Web Share API / clipboardフォールバック）
 - 行政区再編バッジ（浜松の旧新区・筑紫郡→那珂川市）
