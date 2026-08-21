@@ -77,6 +77,7 @@ const PREFS = Object.values(DATA.reduce((acc,d)=>{
 
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
 const $=id=>document.getElementById(id);
+const YEAR_MS=800;   // 1年あたりの再生時間。8年で約6.4秒
 let series=NATION, PER=50, peakIcons=0, COLS=20, cell=0, W=0, H=0, cur=0, playing=false, raf;
 // ---- sound (合成音・デフォルトOFF) ----
 let AC=null, soundOn=false, prevCount=null;
@@ -213,7 +214,7 @@ function draw(t){
 }
 function play(){
   cancelAnimationFrame(raf);playing=true;
-  const t0=performance.now(),from=cur>=7.99?0:cur,DUR=1200*8;  // 1年=1.2秒（8年で約9.6秒）
+  const t0=performance.now(),from=cur>=7.99?0:cur,DUR=YEAR_MS*8;
   (function step(now){cur=Math.min(8,Math.max(0,from+(now-t0)/DUR));draw(cur);
     if(cur<8&&playing)raf=requestAnimationFrame(step);else playing=false})(t0);
 }
