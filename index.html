@@ -77,7 +77,7 @@ const PREFS = Object.values(DATA.reduce((acc,d)=>{
 
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
 const $=id=>document.getElementById(id);
-const YEAR_MS=500;   // 1年あたりの再生時間。8年で約4秒
+const YEAR_MS=250;   // 1年あたりの再生時間。8年で約2秒
 let series=NATION, PER=50, peakIcons=0, COLS=20, cell=0, W=0, H=0, cur=0, playing=false, raf;
 // ---- sound (合成音・デフォルトOFF) ----
 let AC=null, soundOn=false, prevCount=null, lastChime=-1;
