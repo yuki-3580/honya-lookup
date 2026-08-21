@@ -30,7 +30,8 @@ button.btn:focus-visible,input[type=range]:focus-visible,.hits button:focus-visi
 .hits .pref{color:var(--sub);font-size:12px}
 h1{font-family:"Shippori Mincho",serif;font-weight:800;font-size:26px;margin-top:20px}
 .unit{color:var(--sub);font-size:13px;margin-top:3px}
-.hud{display:flex;align-items:baseline;gap:16px;margin-top:12px}
+.hud{display:flex;align-items:baseline;gap:16px;margin-top:12px;flex-wrap:wrap}
+.diff.up b{color:var(--midori)}
 .year{font-family:"Shippori Mincho",serif;font-weight:800;font-size:42px;min-width:124px}
 .count{font-size:15px;color:var(--sub)}
 .count b{font-family:"Shippori Mincho",serif;font-size:27px;color:var(--ink);font-weight:800}
@@ -56,6 +57,7 @@ footer{margin-top:24px;font-size:11px;color:var(--sub)}
   <div class="hud">
     <div class="year" id="yr">2017</div>
     <div class="count"><b id="ct"></b> 軒</div>
+    <div class="count diff" id="dfw"><span>2017年度から</span> <b id="dn"></b> <span id="du"></span></div>
   </div>
   <canvas id="cv" aria-label="書店数の推移アニメーション"></canvas>
   <div class="controls">
@@ -213,7 +215,11 @@ function draw(t){
   ctx.globalAlpha=1;
   soundTick(t);
   $('yr').textContent=String(2017+Math.min(8,Math.floor(t+1e-4)));
-  $('ct').textContent=Math.round(countAt(t)*PER).toLocaleString();
+  const now=Math.round(countAt(t)*PER), lost=series.v[0]-now;
+  $('ct').textContent=now.toLocaleString();
+  $('dn').textContent = lost===0 ? '' : Math.abs(lost).toLocaleString();
+  $('du').textContent = lost===0 ? '増減なし' : (lost>0 ? '軒減' : '軒増');
+  $('dfw').classList.toggle('up', lost<0);
   $('sc').value=t;
 }
 function play(){
