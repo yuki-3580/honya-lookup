@@ -77,10 +77,10 @@ const PREFS = Object.values(DATA.reduce((acc,d)=>{
 
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
 const $=id=>document.getElementById(id);
-const YEAR_MS=800;   // 1年あたりの再生時間。8年で約6.4秒
+const YEAR_MS=500;   // 1年あたりの再生時間。8年で約4秒
 let series=NATION, PER=50, peakIcons=0, COLS=20, cell=0, W=0, H=0, cur=0, playing=false, raf;
 // ---- sound (合成音・デフォルトOFF) ----
-let AC=null, soundOn=false, prevCount=null;
+let AC=null, soundOn=false, prevCount=null, lastChime=-1;
 let NOISE=null;
 function noiseBuf(){
   if(NOISE) return NOISE;
@@ -105,6 +105,8 @@ function chime(freq, up){
   AC = AC || new (window.AudioContext||window.webkitAudioContext)();
   if(AC.state==='suspended') AC.resume();
   const t=AC.currentTime;
+  if(t-lastChime < 0.12) return;         // 発音の間引き。重ねて大きくしない
+  lastChime = t;
   // 一層だけのはかない吐息: ゆっくり現れ(90ms)、ゆっくり消える
   const vary = 0.85+Math.random()*0.3;   // 呼吸のむら
   breath(t, up
